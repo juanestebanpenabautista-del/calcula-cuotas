@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de cuotas y amortización | Compara crédito vs contado</title>
+  <meta name="description" content="Calculadora gratuita de cuotas y amortización. Calcula tu cuota mensual, total a pagar, intereses y compara financiar vs pagar al contado. Compara opciones de crédito y financiación en un solo lugar.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="Calculadora de cuotas y amortización | Compara crédito vs contado">
+  <meta property="og:description" content="Calcula tu cuota, intereses y costo total. Compara financiar frente a usar tu liquidez y encuentra la opción que más te conviene.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' x='2' font-size='26'%3E%F0%9F%92%B3%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "CalculaCuotas - Calculadora de cuotas y amortización",
+        "url": "https://tudominio.com/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "es",
+        "description": "Calculadora gratuita para calcular cuotas, amortización, intereses y costo total de un crédito o compra a plazos, con comparación frente a pago al contado.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Cálculo de cuota mensual (sistema francés)",
+          "Tabla de amortización",
+          "Comparación crédito vs contado/liquidez",
+          "Comparador de opciones de financiación",
+          "Historial local y exportación"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo se calcula la cuota mensual?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usamos el sistema de amortización francés, donde la cuota base se mantiene constante. La cuota depende del monto, la tasa de interés y el plazo. A esto se suman los cargos fijos mensuales que indiques."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Conviene pagar a cuotas o al contado?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depende de la tasa, los cargos y del rendimiento que podrías obtener manteniendo tu liquidez. La calculadora estima el costo neto para ayudarte a comparar, pero no sustituye asesoría financiera profesional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Esta herramienta es gratuita?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. La calculadora es 100% gratuita y no requiere registro. Algunos enlaces a productos pueden ser de afiliado, lo cual se indica de forma transparente."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calculadora">Saltar a la calculadora</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Inicio CalculaCuotas">
+        <span class="brand-mark" aria-hidden="true">CC</span>
+        <span class="brand-name">Calcula<span class="brand-accent">Cuotas</span></span>
+      </a>
+      <p class="header-tag">Gratis · Sin registro · 100% en tu navegador</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + CALCULADORA (above the fold) -->
+    <section class="hero" id="calculadora">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Finanzas personales claras</p>
+          <h1>¿Cuánto te costará pagar en cuotas?</h1>
+          <p class="hero-lead">Calcula tu cuota mensual, el costo total y si te conviene financiar o pagar al contado. <strong>Gratis, sin registro</strong> y con resultados al instante.</p>
+          <ul class="hero-points">
+            <li><span class="point-icon" aria-hidden="true">✓</span><span>Amortización detallada mes a mes</span></li>
+            <li><span class="point-icon" aria-hidden="true">✓</span><span>Comparación frente a tu liquidez</span></li>
+            <li><span class="point-icon" aria-hidden="true">✓</span><span>Compara opciones y guarda tu historial</span></li>
+          </ul>
+          <p class="hero-note"><span class="lock-icon" aria-hidden="true">🔒</span> Tus datos se calculan en tu navegador. No pedimos registro.</p>
+        </div>
+
+        <div class="calculator-card card">
+          <div class="card-header">
+            <h2 class="card-title-lg">Calculadora de cuotas</h2>
+            <p class="card-sub">Ajusta los valores y ve el resultado al instante.</p>
+          </div>
+
+          <form id="calc-form" class="calc-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="monto">Monto a financiar</label>
+                <div class="input-wrap">
+                  <input type="number" id="monto" name="monto" min="1" step="any" inputmode="decimal" value="1200" required>
+                </div>
+                <p class="field-hint">Precio de la compra o monto del préstamo.</p>
+              </div>
+
+              <div class="field">
+                <label for="moneda">Moneda</label>
+                <input type="text" id="moneda" name="moneda" value="USD" maxlength="6" autocomplete="off" spellcheck="false" placeholder="USD">
+                <p class="field-hint">Ej.: USD, EUR, MXN, COP.</p>
+              </div>
+
+              <div class="field">
+                <label for="plazo">Plazo (meses)</label>
+                <input type="number" id="plazo" name="plazo" min="1" max="360" step="1" inputmode="numeric" value="12" required>
+                <p class="field-hint">Número de cuotas mensuales.</p>
+              </div>
+
+              <div class="field">
+                <label for="tasa">Tasa de interés (%)</label>
+                <div class="input-split">
+                  <input type="number" id="tasa" name="tasa" min="0" max="200" step="any" inputmode="decimal" value="1.8" required>
+                  <select id="tipoTasa" name="tipoTasa" aria-label="Tipo de tasa">
+                    <option value="mensual" selected>Mensual</option>
+                    <option value="anual">Anual</option>
+                  </select>
+                </div>
+                <p class="field-hint" id="tasa-equivalente">Tasa efectiva mensual: 1.8000%</p>
+              </div>
+
+              <div class="field">
+                <label for="cargos">Cargos fijos mensuales</label>
+                <input type="number" id="cargos" name="cargos" min="0" step="any" inputmode="decimal" value="0">
+                <p class="field-hint">Seguro, administración, etc. (0 si no aplica).</p>
+              </div>
+
+              <div class="field">
+                <label for="rendimiento">Rendimiento anual de tu liquidez (%)</label>
+                <input type="number" id="rendimiento" name="rendimiento" min="0" max="200" step="any" inputmode="decimal" value="4">
+                <p class="field-hint">Para comparar financiar vs. pagar al contado.</p>
+              </div>
+            </div>
+
+            <div id="form-errors" class="form-errors" role="alert" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Calcular</button>
+              <button type="button" id="reset-form" class="btn btn-ghost">Restablecer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="section" id="resultados" aria-labelledby="resultados-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Tu resultado</p>
+            <h2 id="resultados-title">Resumen de tu simulación</h2>
+            <p class="section-lead">Cifras estimadas según los datos que ingresaste. La cuota usa el sistema francés (cuota base constante).</p>
+          </div>
+          <div class="export-actions">
+            <button type="button" id="export-csv" class="btn btn-secondary btn-small">Exportar CSV</button>
+            <button type="button" id="export-txt" class="btn btn-secondary btn-small">Exportar resumen</button>
+            <button type="button" id="share-link" class="btn btn-secondary btn-small">Copiar enlace</button>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card card">
+            <p class="result-label">Cuota mensual estimada</p>
+            <p class="result-value" id="r-cuota">—</p>
+            <p class="result-sub" id="r-cuota-sub">Incluye cargos fijos</p>
+          </div>
+          <div class="result-card card">
+            <p class="result-label">Total a pagar</p>
+            <p class="result-value" id="r-total">—</p>
+            <p class="result-sub" id="r-total-sub">Capital + intereses + cargos</p>
+          </div>
+          <div class="result-card card">
+            <p class="result-label">Intereses totales</p>
+            <p class="result-value" id="r-intereses">—</p>
+            <p class="result-sub" id="r-intereses-sub">Costo financiero</p>
+          </div>
+          <div class="result-card card">
+            <p class="result-label">Sobrecosto vs. contado</p>
+            <p class="result-value" id="r-sobrecosto">—</p>
+            <p class="result-sub" id="r-sobrecosto-sub">Lo que pagas de más</p>
+          </div>
+        </div>
+
+        <div class="card breakdown-card">
+          <h3 class="card-title-md">Composición del total</h3>
+          <div class="breakdown-bar" aria-hidden="true">
+            <span class="bar-seg bar-capital" id="bar-capital" style="width:100%"></span>
+            <span class="bar-seg bar-interes" id="bar-interes" style="width:0%"></span>
+            <span class="bar-seg bar-cargos" id="bar-cargos" style="width:0%"></span>
+          </div>
+          <ul class="breakdown-legend">
+            <li><span class="dot dot-capital"></span>Capital <strong id="legend-capital">—</strong></li>
+            <li><span class="dot dot-interes"></span>Intereses <strong id="legend-interes">—</strong></li>
+            <li><span class="dot dot-cargos"></span>Cargos fijos <strong id="legend-cargos">—</strong></li>
+          </ul>
+        </div>
+
+        <!-- Comparación liquidez -->
+        <div class="card opportunity-card" id="oportunidad">
+          <div class="opportunity-head">
+            <div>
+              <h3 class="card-title-md">¿Financiar o pagar al contado?</h3>
+              <p class="card-sub">Comparación aproximada suponiendo que mantienes tu liquidez invertida al rendimiento que indicaste.</p>
+            </div>
+            <span class="pill-info">Estimación</span>
+          </div>
+          <div class="opportunity-grid">
+            <div class="opportunity-metric">
+              <p class="opportunity-label">Lo que podría rendir tu liquidez</p>
+              <p class="opportunity-value" id="o-rendimiento">—</p>
+            </div>
+            <div class="opportunity-metric">
+              <p class="opportunity-label" id="o-neto-label">Costo neto extra al financiar</p>
+              <p class="opportunity-value" id="o-neto">—</p>
+            </div>
+            <div class="opportunity-metric">
+              <p class="opportunity-label">Liquidez final estimada (si financias)</p>
+              <p class="opportunity-value" id="o-liquidez-final">—</p>
+            </div>
+          </div>
+          <div class="opportunity-box" id="oportunidad-box">
+            <p id="o-conclusion">Ingresa los datos para ver la comparación.</p>
+          </div>
+          <p class="disclaimer-inline">* Cálculo orientativo. No considera impuestos, inflación, comisiones de apertura, seguros obligatorios ni cambios de tasa. No es asesoría financiera.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA DE AMORTIZACIÓN -->
+    <section class="section section-alt" id="amortizacion" aria-labelledby="amortizacion-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Detalle mes a mes</p>
+            <h2 id="amortizacion-title">Tabla de amortización</h2>
+            <p class="section-lead" id="schedule-caption">Desglose de cada cuota: interés, capital y balance restante.</p>
+          </div>
+          <button type="button" id="toggle-schedule" class="btn btn-secondary btn-small">Ver todos los meses</button>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de amortización, desplazable horizontalmente">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mes</th>
+                  <th>Cuota base</th>
+                  <th>Cargo fijo</th>
+                  <th>Pago total</th>
+                  <th>Interés</th>
+                  <th>Capital</th>
+                  <th>Balance</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-body">
+                <!-- Renderizado por JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO / COMPARADOR DE OPCIONES -->
+    <section class="section" id="opciones" aria-labelledby="opciones-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Opciones de financiación</p>
+          <h2 id="opciones-title">Compara opciones para tu simulación</h2>
+          <p class="section-lead">Estas opciones se recalculan con el monto y plazo que ingresaste. Filtra, ordena y compara hasta 3 para decidir con más claridad.</p>
+        </div>
+
+        <div class="catalog-controls card">
+          <div class="controls-grid">
+            <div class="field">
+              <label for="buscar">Buscar</label>
+              <input type="search" id="buscar" placeholder="Nombre, banco, tipo..." autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="filtro-tipo">Tipo de producto</label>
+              <select id="filtro-tipo"></select>
+            </div>
+            <div class="field">
+              <label for="ordenar">Ordenar por</label>
+              <select id="ordenar">
+                <option value="recomendado">Recomendado</option>
+                <option value="menor_cuota">Menor cuota mensual</option>
+                <option value="menor_total">Menor total a pagar</option>
+                <option value="menor_tasa">Menor tasa</option>
+                <option value="mayor_plazo">Mayor plazo máximo</option>
+              </select>
+            </div>
+            <div class="field field-check">
+              <label class="check-label">
+                <input type="checkbox" id="solo-aptas" checked>
+                <span>Solo aptas para mi monto y plazo</span>
+              </label>
+            </div>
+          </div>
+          <div class="controls-meta">
+            <span id="catalog-count" class="muted">0 opciones</span>
+            <span class="muted">· Las cifras son estimaciones según tu simulación.</span>
+          </div>
+        </div>
+
+        <div id="catalog-list" class="catalog-grid">
+          <!-- Renderizado por JS -->
+        </div>
+
+        <div class="affiliate-disclosure card" role="note">
+          <p class="disclosure-title">Divulgación de afiliados</p>
+          <p id="affiliate-disclosure">Algunos enlaces son de afiliado. Podemos recibir una comisión sin costo extra para ti.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARADOR -->
+    <section class="section section-alt" id="comparador" aria-labelledby="comparador-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Lado a lado</p>
+            <h2 id="comparador-title">Comparador de opciones</h2>
+            <p class="section-lead">Selecciona hasta 3 opciones en el catálogo para compararlas en detalle.</p>
+          </div>
+          <div class="compare-head-actions">
+            <span class="compare-count-badge" id="compare-count">0/3</span>
+            <button type="button" id="clear-compare" class="btn btn-ghost btn-small">Limpiar comparación</button>
+          </div>
+        </div>
+        <div id="compare-container" class="card compare-container">
+          <p class="empty-state-inline">Selecciona "Comparar" en hasta 3 opciones del catálogo para verlas lado a lado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="section" id="historial" aria-labelledby="historial-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Tu actividad</p>
+            <h2 id="historial-title">Historial de cálculos</h2>
+            <p class="section-lead">Se guarda solo en este navegador (localStorage). Puedes volver a cargar un cálculo anterior con un clic.</p>
+          </div>
+          <button type="button" id="clear-history" class="btn btn-ghost btn-small">Borrar historial</button>
+        </div>
+        <div class="card">
+          <div id="history-list" class="history-list">
+            <!-- Renderizado por JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ / SEO CONTENT -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-title">Lo que conviene saber antes de financiar</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Cómo se calcula la cuota mensual?</summary>
+            <div class="faq-body">
+              <p>Usamos el <strong>sistema de amortización francés</strong>, el más común en préstamos y tarjetas. La cuota base se mantiene constante durante todo el plazo: al inicio pagas más intereses y menos capital, y con el tiempo esa proporción se invierte. A la cuota base se suman los cargos fijos mensuales que indiques (seguros, administración, etc.).</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué diferencia hay entre tasa mensual y anual?</summary>
+            <div class="faq-body">
+              <p>La tasa mensual se aplica cada mes sobre el saldo pendiente. Si ingresas una tasa anual, la convertimos a mensual de forma nominal (anual ÷ 12) para el cálculo. Revisa siempre si la tasa que te ofrecen es nominal o efectiva, ya que eso cambia el costo real.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Conviene pagar a cuotas o al contado?</summary>
+            <div class="faq-body">
+              <p>Depende de tres factores: la tasa y cargos del crédito, el rendimiento que podrías obtener manteniendo tu liquidez, y tu necesidad de flujo de caja. Si el costo neto de financiar es menor que lo que rinde tu dinero, financiar puede tener sentido; si no, pagar al contado suele ser mejor. Esta herramienta te da una estimación para comparar.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Los resultados son exactos?</summary>
+            <div class="faq-body">
+              <p>Son estimaciones basadas en los datos que ingresas. El costo real puede variar por comisiones de apertura, seguros obligatorios, impuestos, redondeos de la entidad, cambios de tasa o mora. Úsalo como guía para comparar y decide con la información oficial de la entidad.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo ganan dinero esta página?</summary>
+            <div class="faq-body">
+              <p>La calculadora es gratuita. Algunos enlaces a productos financieros son <strong>enlaces de afiliado</strong>: si contratas a través de ellos, podemos recibir una comisión sin costo adicional para ti. Esto no modifica los resultados de la calculadora, que se calculan únicamente con los números que tú ingresas.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="brand-name">Calcula<span class="brand-accent">Cuotas</span></p>
+        <p class="footer-text">Herramienta gratuita para tomar mejores decisiones de compra y financiación.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#calculadora">Calculadora</a>
+        <a href="#opciones">Opciones</a>
+        <a href="#comparador">Comparador</a>
+        <a href="#faq">Preguntas frecuentes</a>
+      </div>
+      <div class="footer-legal">
+        <p><strong>Aviso:</strong> Esta herramienta es informativa y no constituye asesoría financiera, legal ni de crédito. Verifica siempre las condiciones reales con la entidad correspondiente.</p>
+        <p id="footer-disclosure" class="footer-disclosure">Algunos enlaces pueden ser de afiliado.</p>
+        <p class="footer-copy">© <span id="footer-year"></span> CalculaCuotas. Hecho con cuidado para tus finanzas.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript-banner">Esta calculadora necesita JavaScript para funcionar. Por favor actívalo en tu navegador.</div>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
